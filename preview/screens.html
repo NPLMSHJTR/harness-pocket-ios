@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Pocket · 界面预览</title>
+<style>
+  :root{
+    --bg:#0d0f14; --panel:#15181f; --line:rgba(255,255,255,.10);
+    --text:#eef1f6; --muted:#9aa3b2; --accent:#5a6ee0; --accent-soft:#2b3150;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+       padding:36px 24px 48px}
+  h1{font-size:16px;font-weight:500;margin:0 0 6px}
+  p.lead{margin:0 0 28px;font-size:13px;color:var(--muted);line-height:1.6;max-width:760px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .cap{font-size:12px;color:var(--muted);text-align:center}
+  .phone{width:268px;height:552px;border-radius:38px;background:#0a0b0f;
+         border:1px solid var(--line);padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .screen{width:100%;height:100%;border-radius:29px;overflow:hidden;background:#101219;
+          display:flex;flex-direction:column}
+  .status{height:24px;display:flex;justify-content:space-between;align-items:center;
+          padding:0 16px;font-size:10px;color:var(--muted)}
+  .nav{padding:4px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+  .nav .title{font-size:15px;font-weight:500}
+  .nav .act{font-size:12px;color:var(--accent)}
+  .sub{padding:0 16px 10px;font-size:11px;color:var(--muted)}
+  .list{flex:1;overflow:hidden}
+  .item{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .item .t{font-size:13px;margin-bottom:3px}
+  .item .m{font-size:11px;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);
+        padding:3px 8px;border:1px solid var(--line);border-radius:999px}
+  .dot{width:6px;height:6px;border-radius:50%;background:#3ecf8e}
+  .dot.warn{background:#e0a34a}
+  .chat{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+  .b{max-width:82%;font-size:12.5px;line-height:1.55;padding:9px 11px;border-radius:14px}
+  .b.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-left-radius:14px;border-bottom-right-radius:5px}
+  .b.ai{align-self:flex-start;background:#1b1f29;border-bottom-left-radius:5px}
+  .tool{align-self:flex-start;font-size:10.5px;color:var(--muted);background:rgba(255,255,255,.05);
+        border-radius:999px;padding:4px 9px;display:flex;gap:6px;align-items:center}
+  .typing{align-self:flex-start;font-size:10px;color:var(--muted);display:flex;gap:5px;align-items:center;padding-left:4px}
+  .spinner{width:8px;height:8px;border:1px solid var(--muted);border-top-color:transparent;border-radius:50%}
+  .composer{border-top:1px solid var(--line);padding:9px 12px;display:flex;gap:8px;align-items:center}
+  .field{flex:1;font-size:12px;color:var(--muted);background:#1a1e27;border-radius:18px;padding:8px 12px}
+  .send{width:28px;height:28px;border-radius:50%;background:var(--accent);display:grid;place-items:center;
+        font-size:13px;color:#fff}
+  .card{margin:0 16px 12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#141822}
+  .card h3{margin:0 0 6px;font-size:12px;font-weight:500}
+  .card p{margin:0;font-size:11px;color:var(--muted);line-height:1.6}
+  .kv{display:flex;justify-content:space-between;font-size:11.5px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .kv:last-child{border-bottom:none}
+  .kv span:last-child{color:var(--muted)}
+  .hint{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.7;max-width:820px}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#c8d2ff}
+</style>
+</head>
+<body>
+  <h1>Harness Pocket · 三个核心界面</h1>
+  <p class="lead">这是 iOS 远程客户端的静态界面预览，数据为示意。真实实现见 ios/HarnessPocket 下的 SwiftUI 源码；协议与引擎见 engine 与 tests。</p>
+
+  <div class="row">
+    <div class="col">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>5G ▮</span></div>
+        <div class="nav"><span class="title">Harness Pocket</span><span class="act">添加</span></div>
+        <div class="sub">连接到运行 DSH 的电脑或服务器</div>
+        <div class="card">
+          <h3>为什么是远程客户端</h3>
+          <p>iOS 不允许在手机上执行 Linux 环境。引擎留在 Mac、PC 或服务器，手机负责对话、审批与文件。</p>
+        </div>
+        <div class="list">
+          <div class="item">
+            <div class="t">书房的 Mac mini</div>
+            <div class="m">http://192.168.1.20:3080</div>
+          </div>
+          <div class="item">
+            <div class="t">公司服务器</div>
+            <div class="m">http://10.0.3.7:3080 · SSH 转发</div>
+          </div>
+          <div class="item">
+            <div class="t">家里 PC</div>
+            <div class="m">https://dsh.example.com</div>
+          </div>
+        </div>
+        <div class="composer"><div class="field">添加主机…</div></div>
+      </div></div>
+      <div class="cap">主机列表</div>
+    </div>
+
+    <div class="col">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>5G ▮</span></div>
+        <div class="nav"><span class="act">⇄</span><span class="title">书房的 Mac mini</span><span class="act">✎ ⚙</span></div>
+        <div class="sub"><span class="pill"><i class="dot"></i>已连接</span></div>
+        <div class="list">
+          <div class="item"><div class="t">整理本周工作记录</div><div class="m">12 分钟前 · 6 条</div></div>
+          <div class="item"><div class="t">排查登录接口 401</div><div class="m">1 小时前 · 12 条</div></div>
+          <div class="item"><div class="t">iOS 客户端协议笔记</div><div class="m">4 小时前 · 3 条</div></div>
+          <div class="item"><div class="t">给周报配图</div><div class="m">昨天 · 9 条</div></div>
+          <div class="item"><div class="t">重构 mux 重连逻辑</div><div class="m">昨天 · 21 条</div></div>
+          <div class="item"><div class="t">整理会议纪要</div><div class="m">周一 · 4 条</div></div>
+        </div>
+        <div class="composer"><div class="field">搜索对话</div></div>
+      </div></div>
+      <div class="cap">对话列表</div>
+    </div>
+
+    <div class="col">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>5G ▮</span></div>
+        <div class="nav"><span class="act">‹</span><span class="title">整理本周工作记录</span><span class="act">⋯</span></div>
+        <div class="chat">
+          <div class="b me">帮我把这周的笔记整理成一份周报。</div>
+          <div class="tool">🔧 file/list · 12 个文件</div>
+          <div class="b ai">我先把这条消息拆成几步。第一步，读取工作区里的文件清单；第二步，按日期把内容归到对应的项目下。</div>
+          <div class="typing"><i class="spinner"></i>正在生成</div>
+        </div>
+        <div class="composer">
+          <div class="field">说点什么，或输入 / 看命令</div>
+          <div class="send">↑</div>
+        </div>
+      </div></div>
+      <div class="cap">对话（流式 + 工具行）</div>
+    </div>
+
+    <div class="col">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>5G ▮</span></div>
+        <div class="nav"><span class="act">完成</span><span class="title">设置</span><span></span></div>
+        <div class="sub">当前主机</div>
+        <div style="padding:0 16px 8px">
+          <div class="kv"><span>名称</span><span>书房的 Mac mini</span></div>
+          <div class="kv"><span>地址</span><span>192.168.1.20:3080</span></div>
+          <div class="kv"><span>状态</span><span>已连接</span></div>
+        </div>
+        <div class="sub">能力边界</div>
+        <div style="padding:0 16px 8px">
+          <div class="kv"><span>本机引擎</span><span>不可用</span></div>
+          <div class="kv"><span>手机操控</span><span>不可用</span></div>
+          <div class="kv"><span>终端</span><span>跟随远程主机</span></div>
+        </div>
+        <div class="card">
+          <h3>为什么没有本机引擎</h3>
+          <p>iOS 不提供执行自带二进制、跨应用无障碍与长期后台驻留的能力。终端、文件树、插件安装都发生在远程主机上。</p>
+        </div>
+        <div class="list"></div>
+        <div class="composer"><div class="field" style="color:#e06b6b">断开并返回主机列表</div></div>
+      </div></div>
+      <div class="cap">设置（写清能力边界）</div>
+    </div>
+  </div>
+
+  <p class="hint">
+    预览里的三个界面与源码一一对应：<code>HostsView.swift</code>、<code>SessionsView.swift</code>、<code>ChatView.swift</code>、<code>SettingsView.swift</code>。
+    真实数据来自 <code>engine/mock-dsh.mjs</code>：先 <code>node engine/mock-dsh.mjs</code>，再把打印出来的 <code>?token=</code> 填进“添加主机”。
+  </p>
+</body>
+</html>
