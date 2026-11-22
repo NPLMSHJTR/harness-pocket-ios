@@ -1,5 +1,7 @@
 # Harness Pocket — dsh-Go 的 iOS 远程客户端（竖切实现）
 
+[简体中文](README.md) | [English](README.en.md)
+
 这是 [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) 迁移方案里"路径 1：伴生主机 + 隧道"的可运行竖切：
 引擎留在 Mac / PC / 服务器上，iOS 客户端负责连接、会话列表与流式对话。
 
@@ -8,6 +10,15 @@
 「iOS：只做远程客户端」）。远程客户端是唯一能 100% 对齐功能、且审核风险最低的形态。
 
 ---
+
+## 操作工作流与流程图
+
+```mermaid
+flowchart LR
+    A["1. 启动本地/远程引擎<br/>(node engine/mock-dsh.mjs 或真实 dsh web)"] --> B["2. 跑通 12 条协议一致性测试<br/>(node --test tests/protocol.test.mjs)"]
+    B --> C["3. 在 Mac Xcode 16 建工程<br/>(导入 ios/HarnessPocket/*.swift + Info.plist)"]
+    C --> D["4. 添加主机与 Token 登录<br/>(Cookie 绑定 + /api/remote.mux 流式对话)"]
+```
 
 ## 1. 这里有什么
 
