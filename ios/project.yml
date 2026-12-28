@@ -1,0 +1,25 @@
+name: HarnessPocket
+options:
+  bundleIdPrefix: dev.harnesspocket
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+
+targets:
+  HarnessPocket:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: HarnessPocket
+        excludes:
+          - Info.plist
+    info:
+      path: HarnessPocket/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.harnesspocket.ios
+        PRODUCT_NAME: HarnessPocket
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
