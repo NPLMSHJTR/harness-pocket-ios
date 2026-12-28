@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "dsh-Go 的 iOS 远程客户端竖切：模拟引擎 + 协议测试",
+  "license": "MIT",
+  "description": "dsh-Go 的 iOS 远程客户端竖切：模拟引擎 + 协议测试 + SwiftUI/XcodeGen 工程定义",
   "scripts": {
     "start": "node engine/mock-dsh.mjs",
     "test": "node --test --test-force-exit tests/protocol.test.mjs"
