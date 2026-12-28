@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  protocol-tests:
+    name: Mock Engine & Protocol Conformance Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test
+
+  ios-swift-syntax:
+    name: SwiftUI Source Parse & XcodeGen Spec Check
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Swift syntax across all iOS sources
+        run: swiftc -parse ios/HarnessPocket/*.swift
+      - name: Verify XcodeGen project spec exists
+        run: test -f ios/project.yml
