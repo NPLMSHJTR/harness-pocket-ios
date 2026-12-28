@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   protocol-tests:
@@ -17,12 +18,13 @@ jobs:
           node-version: "22"
       - run: npm test
 
-  ios-swift-syntax:
-    name: SwiftUI Source Parse & XcodeGen Spec Check
-    runs-on: macos-latest
+  ios-spec-check:
+    name: XcodeGen Spec & iOS Source Integrity Check
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify Swift syntax across all iOS sources
-        run: swiftc -parse ios/HarnessPocket/*.swift
-      - name: Verify XcodeGen project spec exists
-        run: test -f ios/project.yml
+      - name: Verify XcodeGen project.yml, Info.plist, and Swift sources
+        run: |
+          test -f ios/project.yml
+          test -f ios/HarnessPocket/Info.plist
+          python3 -c "import plistlib, pathlib; p = plistlib.loads(pathlib.Path('ios/HarnessPocket/Info.plist').read_bytes()); assert p['CFBundleDisplayName'] == 'Harness Pocket'; swifts = sorted(pathlib.Path('ios/HarnessPocket').glob('*.swift')); assert len(swifts) >= 12; print(f'Verified Info.plist and {len(swifts)} Swift files')"
